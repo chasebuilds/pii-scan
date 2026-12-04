@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pii-scan"
+version = "0.1.0"
+description = "Offline discovery of personal data in CSV, XLSX, DOCX, PDF, JSON and log files, with masked reports"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "chasebuilds" }]
+dependencies = []
+keywords = ["pii", "privacy", "data-discovery", "gdpr", "ccpa", "dlp", "sarif"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Security", "Environment :: Console"]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+pii-scan = "pii_scan.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/chasebuilds/pii-scan"
+
+[tool.setuptools.packages.find]
+include = ["pii_scan*"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"pii_scan/html_report.py" = ["E501"]  # embedded CSS and JS
+"pii_scan/readers.py" = ["E501"]  # OOXML boilerplate strings
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,22 @@
+# caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+# outputs (reports can hold masked personal data; corpora hold synthetic values)
+out/
+demo/
+*.sarif
+report.html
+inventory.csv
+.pii-scan-baseline.json
+# notes
+HANDOFF.md
+task_plan.md
+findings.md
+progress.md
