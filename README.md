@@ -172,6 +172,10 @@ python eval/run_eval.py
 
 Test fixtures use only documented test or never-issued ranges: processor test card numbers, the SSA advertising block 987-65-4320 to 987-65-4329, structurally invalid SSNs, 555-0100 to 555-0199 phones, RFC 5737 and RFC 3849 documentation IPs, and example.com emails.
 
+## Related projects
+
+- [k-anon](https://github.com/chasebuilds/k-anon): dataset de-identification with k-anonymity, l-diversity and re-identification risk
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
